@@ -169,7 +169,7 @@ func (h *Handler) CreateVisit(c *gin.Context) {
 		writeError(c, err)
 		return
 	}
-	visit, err := h.Visits.Create(c.Request.Context(), appmw.ActorID(c), c.GetHeader("X-Request-ID"), application.CreateVisitInput{EnterpriseID: c.Param("enterpriseID"), Title: in.Title, Body: in.Body, Type: in.Type, Visibility: in.Visibility, Priority: in.Priority, Tags: in.Tags, AssigneeID: in.AssigneeID}, appmw.Meta(c))
+	visit, err := h.Visits.Create(c.Request.Context(), appmw.ActorID(c), c.GetHeader("Idempotency-Key"), application.CreateVisitInput{EnterpriseID: c.Param("enterpriseID"), Title: in.Title, Body: in.Body, Type: in.Type, Visibility: in.Visibility, Priority: in.Priority, Tags: in.Tags, AssigneeID: in.AssigneeID}, appmw.Meta(c))
 	if err != nil {
 		writeError(c, err)
 		return
