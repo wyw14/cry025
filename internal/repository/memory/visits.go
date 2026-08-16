@@ -54,7 +54,7 @@ func (s *Store) ListVisits(ctx context.Context, enterpriseID string) ([]domain.V
 	defer s.mu.RUnlock()
 	items := make([]domain.Visit, 0, len(s.visits))
 	for _, visit := range s.visits {
-		if visit.EnterpriseID == enterpriseID {
+		if visit.EnterpriseID == enterpriseID && visit.DeletedAt == nil {
 			items = append(items, cloneVisit(visit))
 		}
 	}

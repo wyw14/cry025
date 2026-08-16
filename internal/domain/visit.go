@@ -81,7 +81,7 @@ func CanViewVisit(actor User, visit Visit, member *Membership) bool {
 	case VisibilityEnterprise:
 		return member != nil && member.Status == MembershipActive
 	case VisibilityPrivate:
-		return member != nil && member.Status == MembershipActive
+		return false
 	default:
 		return false
 	}
