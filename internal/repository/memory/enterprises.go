@@ -63,12 +63,6 @@ func (s *Store) UpsertMembership(ctx context.Context, member domain.Membership) 
 	if err := checkContext(ctx); err != nil {
 		return err
 	}
-	s.faultMu.RLock()
-	fail := s.failOwnershipChange
-	s.faultMu.RUnlock()
-	if fail && member.Role == domain.RoleOwner {
-		return errors.New("simulated membership update failure")
-	}
 	s.mu.Lock()
 	defer s.mu.Unlock()
 	if s.members[member.EnterpriseID] == nil {
@@ -122,13 +116,13 @@ func (s *Store) TransferOwnership(ctx context.Context, enterpriseID, fromID, toI
 	if !fromOK || !toOK || ws.OwnerID != fromID {
 		return domain.ErrInvalidTransition
 	}
-	ws.OwnerID = toID
-	s.enterprises[enterpriseID] = ws
 	if fail {
 		return errors.New("simulated transaction failure")
 	}
+	ws.OwnerID = toID
 	from.Role = domain.RoleAdmin
 	to.Role = domain.RoleOwner
+	s.enterprises[enterpriseID] = ws
 	s.members[enterpriseID][fromID] = from
 	s.members[enterpriseID][toID] = to
 	return nil
